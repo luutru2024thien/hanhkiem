@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Nề Nếp Học Tập - Lớp 10A4 | Thầy Chủ Nhiệm Thiện</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 CDN cho các biểu tượng giáo dục -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc8fb',
+                            400: '#36aef7',
+                            500: '#0c93e8',
+                            600: '#0074c7',
+                            700: '#015da1',
+                            800: '#064f85',
+                            900: '#0b426e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền gradient xanh trắng nhẹ nhàng chuẩn giáo dục */
+        body {
+            background: linear-gradient(135deg, #e6f2ff 0%, #f8fbff 40%, #dbeafe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng kính mờ Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        /* Thẻ 3D nổi khối có hiệu ứng nghiêng và bóng sâu */
+        .card-3d {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 25px -5px rgba(1, 93, 161, 0.12),
+                        0 8px 10px -6px rgba(1, 93, 161, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 1);
+            border: 1px solid rgba(186, 224, 253, 0.6);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d:hover {
+            transform: translateY(-6px) rotateX(2deg) rotateY(-1deg);
+            box-shadow: 0 22px 35px -10px rgba(0, 116, 199, 0.22),
+                        0 10px 15px -5px rgba(0, 116, 199, 0.12);
+        }
+
+        /* Nút bấm 3D nổi khối có hiệu ứng nhấn lún */
+        .btn-3d {
+            position: relative;
+            transition: all 0.15s ease;
+            border-bottom-width: 4px;
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            border-bottom-width: 1px;
+            margin-bottom: 3px;
+        }
+
+        .btn-3d-blue {
+            background: linear-gradient(180deg, #0c93e8 0%, #0074c7 100%);
+            border-bottom-color: #064f85;
+            color: white;
+            box-shadow: 0 6px 14px rgba(0, 116, 199, 0.3);
+        }
+        .btn-3d-blue:hover {
+            background: linear-gradient(180deg, #36aef7 0%, #0c93e8 100%);
+        }
+
+        .btn-3d-green {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+            border-bottom-color: #065f46;
+            color: white;
+            box-shadow: 0 6px 14px rgba(5, 150, 105, 0.3);
+        }
+        .btn-3d-green:hover {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+        }
+
+        .btn-3d-white {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border: 1px solid #cbd5e1;
+            border-bottom-width: 4px;
+            border-bottom-color: #94a3b8;
+            color: #015da1;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+        }
+        .btn-3d-white:hover {
+            background: #f8fafc;
+        }
+
+        .btn-3d-amber {
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+            border-bottom-color: #92400e;
+            color: white;
+            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.3);
+        }
+
+        /* Logo mũ tốt nghiệp 3D xoay nhẹ */
+        .logo-3d {
+            background: linear-gradient(135deg, #0c93e8 0%, #015da1 100%);
+            box-shadow: 0 10px 20px rgba(1, 93, 161, 0.35), inset 0 2px 4px rgba(255,255,255,0.4);
+            animation: float3d 4s ease-in-out infinite;
+        }
+
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-4px) rotateY(10deg); }
+        }
+
+        /* Icon nền trang trí nổi mờ */
+        .bg-floating-icon {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            color: rgba(1, 93, 161, 0.05);
+            animation: drift 12s ease-in-out infinite;
+        }
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(12px, -15px) rotate(8deg); }
+        }
+
+        /* Tùy chỉnh thanh cuộn bảng */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e0effe;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #0c93e8;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #015da1;
+        }
+
+        /* Style cho ô input trong bảng */
+        .table-input {
+            width: 100%;
+            border-radius: 0.5rem;
+            padding: 0.4rem 0.55rem;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            background: transparent;
+        }
+        .edit-mode .table-input {
+            background: #ffffff;
+            border: 1px solid #bae0fd;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .edit-mode .table-input:focus {
+            outline: none;
+            border-color: #0c93e8;
+            box-shadow: 0 0 0 3px rgba(12, 147, 232, 0.2);
+        }
+        .view-mode .table-input {
+            pointer-events: none;
+            color: #1e293b;
+        }
+        .view-mode select.table-input {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        /* Sticky Header cho bảng */
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased view-mode">
+
+    <!-- Biểu tượng giáo dục trang trí nền -->
+    <i class="fa-solid fa-graduation-cap bg-floating-icon text-9xl top-16 left-6" style="animation-delay: 0s;"></i>
+    <i class="fa-solid fa-book-open bg-floating-icon text-8xl bottom-24 left-12" style="animation-delay: 2s;"></i>
+    <i class="fa-solid fa-award bg-floating-icon text-9xl top-36 right-10" style="animation-delay: 4s;"></i>
+    <i class="fa-solid fa-pen-ruler bg-floating-icon text-8xl bottom-16 right-16" style="animation-delay: 1s;"></i>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Header chính -->
+    <header class="sticky top-0 z-40 glass border-b border-ocean-200/70 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <!-- Logo & Tiêu đề -->
+                <div class="flex items-center gap-3.5 w-full md:w-auto justify-center md:justify-start">
+                    <div class="logo-3d w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-2xl sm:text-3xl"></i>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h1 class="text-base sm:text-xl font-extrabold text-ocean-900 tracking-tight leading-tight flex items-center gap-2 justify-center md:justify-start">
+                            HỆ THỐNG QUẢN LÝ NỀ NẾP HỌC TẬP
+                            <span class="bg-ocean-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-full shadow-sm">10A4</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm font-medium text-ocean-700 flex items-center gap-1.5 justify-center md:justify-start mt-0.5">
+                            <i class="fa-solid fa-chalkboard-user text-ocean-500"></i>
+                            Giáo viên chủ nhiệm: <strong class="text-ocean-900">Thầy Thiện</strong>
+                            <span class="hidden sm:inline text-ocean-300">|</span>
+                            <span id="mode-badge" class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                                <i class="fa-solid fa-eye"></i> Chế độ Học sinh (Chỉ xem)
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Nút chuyển đổi chế độ & Cài đặt -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-full md:w-auto">
+                    <button onclick="openModeSwitch()" id="btn-switch-mode" class="btn-3d btn-3d-blue px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Đăng nhập Ban Cán Sự</span>
+                    </button>
+                    <button onclick="openSettingsModal()" class="btn-3d btn-3d-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2" title="Cài đặt kết nối Google Sheets">
+                        <i class="fa-solid fa-gear text-ocean-600"></i>
+                        <span class="hidden sm:inline">Kết nối Google Sheets</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 4 Thẻ thống kê 3D -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Sĩ số -->
+            <div class="card-3d p-4 sm:p-5 flex items-center gap-3 sm:gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-ocean-400 to-ocean-600 text-white flex items-center justify-center shadow-lg shadow-ocean-500/30 shrink-0">
+                    <i class="fa-solid fa-users text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">Tổng sĩ số lớp</p>
+                    <p class="text-2xl sm:text-3xl font-black text-ocean-900" id="stat-total">44</p>
+                    <p class="text-[11px] text-ocean-600 font-medium"><i class="fa-solid fa-check-double"></i> Cố định 44 học sinh</p>
+                </div>
+            </div>
+
+            <!-- Đã cập nhật tên/dữ liệu -->
+            <div class="card-3d p-4 sm:p-5 flex items-center gap-3 sm:gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 shrink-0">
+                    <i class="fa-solid fa-clipboard-check text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">Đã cập nhật dữ liệu</p>
+                    <p class="text-2xl sm:text-3xl font-black text-emerald-700" id="stat-updated">0</p>
+                    <p class="text-[11px] text-emerald-600 font-medium"><i class="fa-solid fa-star"></i> / 44 học sinh</p>
+                </div>
+            </div>
+
+            <!-- Tổng số buổi vắng -->
+            <div class="card-3d p-4 sm:p-5 flex items-center gap-3 sm:gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30 shrink-0">
+                    <i class="fa-solid fa-clock-rotate-left text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">Tổng số buổi vắng</p>
+                    <p class="text-2xl sm:text-3xl font-black text-amber-600" id="stat-absent">0</p>
+                    <p class="text-[11px] text-amber-600 font-medium"><i class="fa-solid fa-calendar-xmark"></i> Buổi nghỉ học</p>
+                </div>
+            </div>
+
+            <!-- Vi phạm nội quy -->
+            <div class="card-3d p-4 sm:p-5 flex items-center gap-3 sm:gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-rose-400 to-red-600 text-white flex items-center justify-center shadow-lg shadow-rose-500/30 shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">Trường hợp vi phạm</p>
+                    <p class="text-2xl sm:text-3xl font-black text-rose-600" id="stat-violation">0</p>
+                    <p class="text-[11px] text-rose-600 font-medium"><i class="fa-solid fa-bell"></i> Cần nhắc nhở</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thanh công cụ (Tìm kiếm, Lọc, Lưu & Đồng bộ) -->
+        <section class="glass rounded-2xl p-4 shadow-md border border-ocean-200/80 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+            <!-- Tìm kiếm & Bộ lọc -->
+            <div class="flex flex-col sm:flex-row gap-3 flex-1">
+                <div class="relative flex-1 max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ocean-500"></i>
+                    <input type="text" id="search-input" oninput="filterTable()" placeholder="Tìm nhanh tên học sinh hoặc STT..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-ocean-200 focus:outline-none focus:ring-2 focus:ring-ocean-500 text-sm shadow-inner">
+                </div>
+                <select id="filter-select" onchange="filterTable()" class="px-3.5 py-2.5 rounded-xl bg-white border border-ocean-200 focus:outline-none focus:ring-2 focus:ring-ocean-500 text-sm font-medium text-slate-700 shadow-inner">
+                    <option value="all">📋 Tất cả 44 học sinh</option>
+                    <option value="violation">⚠️ Có vi phạm nội quy</option>
+                    <option value="absent">🕒 Có buổi vắng (>0)</option>
+                    <option value="good">⭐ Thái độ học tập Tốt</option>
+                </select>
+            </div>
+
+            <!-- Các nút thao tác chính -->
+            <div class="flex flex-wrap items-center justify-end gap-2.5">
+                <button onclick="fetchFromGoogleSheets()" class="btn-3d btn-3d-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-down text-ocean-600"></i>
+                    <span>Tải từ Sheets</span>
+                </button>
+
+                <button onclick="exportCSV()" class="btn-3d btn-3d-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                    <span>Xuất CSV</span>
+                </button>
+
+                <button onclick="saveAndSync()" id="btn-save-sync" class="btn-3d btn-3d-green px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 opacity-50 cursor-not-allowed" disabled>
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Lưu & Đồng bộ Google Sheets</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Thông báo trạng thái đồng bộ / quyền -->
+        <div id="sync-status-bar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-ocean-50 border border-ocean-200 text-xs sm:text-sm text-ocean-800">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-ocean-600"></i>
+                <span id="status-message">Đang hiển thị dữ liệu cục bộ. Nhấn <strong>"Tải từ Sheets"</strong> để xem bản mới nhất từ Thầy Thiện.</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-medium text-ocean-600">
+                <i class="fa-solid fa-clock"></i>
+                <span id="last-updated-time">Chưa đồng bộ</span>
+            </div>
+        </div>
+
+        <!-- Bảng cố định 44 học sinh -->
+        <section class="card-3d overflow-hidden border border-ocean-200">
+            <div class="bg-gradient-to-r from-ocean-700 via-ocean-600 to-ocean-700 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-table-list text-xl text-ocean-200"></i>
+                    <h2 class="font-bold text-sm sm:text-base tracking-wide uppercase">Bảng Theo Dõi Nề Nếp & Học Tập Lớp 10A4 (44 Học Sinh)</h2>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/15 px-3 py-1 rounded-full font-medium">
+                    <i class="fa-solid fa-shield-halved"></i> Đồng bộ trực tiếp Google Sheets
+                </span>
+            </div>
+
+            <div class="overflow-x-auto max-h-[65vh] custom-scrollbar">
+                <table class="w-full border-collapse min-w-[1050px] text-left">
+                    <thead>
+                        <tr class="bg-ocean-50 text-ocean-900 text-xs uppercase font-bold tracking-wider border-b-2 border-ocean-200 shadow-sm">
+                            <th class="py-3.5 px-3 text-center w-14 bg-ocean-50">
+                                <i class="fa-solid fa-hashtag text-ocean-500 mr-1"></i>TT
+                            </th>
+                            <th class="py-3.5 px-3 w-52 bg-ocean-50">
+                                <i class="fa-solid fa-user-graduate text-ocean-500 mr-1"></i>Họ và tên
+                            </th>
+                            <th class="py-3.5 px-3 w-40 bg-ocean-50">
+                                <i class="fa-solid fa-trophy text-amber-500 mr-1"></i>Tham gia phong trào
+                            </th>
+                            <th class="py-3.5 px-3 w-36 bg-ocean-50">
+                                <i class="fa-solid fa-broom text-emerald-600 mr-1"></i>Lao động
+                            </th>
+                            <th class="py-3.5 px-3 w-44 bg-ocean-50">
+                                <i class="fa-solid fa-triangle-exclamation text-rose-500 mr-1"></i>Vi phạm nội quy
+                            </th>
+                            <th class="py-3.5 px-3 w-36 bg-ocean-50">
+                                <i class="fa-solid fa-book-open-reader text-ocean-600 mr-1"></i>Thái độ học tập
+                            </th>
+                            <th class="py-3.5 px-3 text-center w-28 bg-ocean-50">
+                                <i class="fa-solid fa-calendar-xmark text-orange-500 mr-1"></i>Số buổi vắng
+                            </th>
+                            <th class="py-3.5 px-3 w-56 bg-ocean-50">
+                                <i class="fa-solid fa-comment-dots text-indigo-500 mr-1"></i>Nhận xét / Đánh giá
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body" class="divide-y divide-ocean-100 bg-white text-sm">
+                        <!-- Dữ liệu 44 học sinh được render bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer bản quyền -->
+    <footer class="relative z-10 mt-10 border-t border-ocean-200/80 glass">
+        <div class="max-w-7xl mx-auto px-4 py-6 text-center space-y-2">
+            <div class="flex items-center justify-center gap-3 text-ocean-600 text-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <i class="fa-solid fa-book"></i>
+                <i class="fa-solid fa-award"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="font-bold text-ocean-900 text-sm sm:text-base">
+                © 2026 Bản quyền thuộc về Thầy Chủ nhiệm Thiện - Lớp 10A4
+            </p>
+            <p class="text-xs text-slate-500">
+                Hệ thống quản lý nề nếp học tập & rèn luyện học sinh | Tích hợp đồng bộ dữ liệu Google Sheets tự động
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal 1: Đăng nhập Ban Cán Sự / Mở khóa chỉnh sửa -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="card-3d max-w-md w-full p-6 space-y-5 relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closePinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700 text-white flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-user-shield text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-ocean-900">Mở Khóa Chế Độ Nhập Liệu</h3>
+                <p class="text-sm text-slate-500">Dành cho Ban cán sự lớp, Tổ trưởng & Lớp trưởng lớp 10A4</p>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-sm font-semibold text-slate-700">Nhập mã PIN quản trị:</label>
+                <input type="password" id="pin-input" onkeypress="if(event.key==='Enter') verifyPin()"
+                    placeholder="Nhập mã PIN..."
+                    class="w-full px-4 py-3 rounded-xl border-2 border-ocean-200 focus:border-ocean-500 focus:outline-none text-center text-lg tracking-widest font-bold">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 text-sm"></i>
+                    <span>Gợi ý mã PIN mặc định: <strong class="font-mono bg-amber-100 px-1.5 py-0.5 rounded">10a4</strong> hoặc <strong class="font-mono bg-amber-100 px-1.5 py-0.5 rounded">admin</strong></span>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closePinModal()" class="btn-3d btn-3d-white flex-1 py-2.5 rounded-xl font-bold text-sm">Hủy bỏ</button>
+                <button onclick="verifyPin()" class="btn-3d btn-3d-blue flex-1 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-lock-open"></i> Mở khóa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Cài đặt kết nối Google Sheets & Mã Google Apps Script -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="card-3d max-w-2xl w-full p-6 space-y-5 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 border-b border-ocean-100 pb-3">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-table"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-ocean-900">Cài Đặt Kết Nối Google Sheets</h3>
+                    <p class="text-xs text-slate-500">ID Sheet: <span class="font-mono text-ocean-700 font-semibold">1VG1wkRm7DBCowzTVNXILVIvXpzheQEr0stJKedMe69o</span></p>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-slate-700">
+                    <i class="fa-solid fa-link text-ocean-500 mr-1"></i> URL Google Apps Script Web App:
+                </label>
+                <input type="url" id="script-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                    class="w-full px-4 py-2.5 rounded-xl border border-ocean-300 focus:ring-2 focus:ring-ocean-500 focus:outline-none text-sm font-mono">
+                <p class="text-xs text-slate-500">Dán đường dẫn Web App sau khi triển khai đoạn mã bên dưới vào Google Sheet của Thầy Thiện.</p>
+            </div>
+
+            <!-- Hướng dẫn nhanh & Mã Google Apps Script -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-code"></i> Mã Google Apps Script (Dán vào Tiện ích mở rộng > Apps Script)
+                    </span>
+                    <button onclick="copyAppsScript()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-copy"></i> Copy Code
+                    </button>
+                </div>
+                <pre id="apps-script-code" class="text-[11px] font-mono text-sky-200 overflow-x-auto max-h-48 custom-scrollbar leading-relaxed">function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var data = sheet.getDataRange().getValues();
+  var result = [];
+  for (var i = 1; i &lt; data.length; i++) {
+    if (!data[i][0]) continue;
+    result.push({
+      tt: data[i][0],
+      name: data[i][1] || "",
+      movement: data[i][2] || "",
+      labor: data[i][3] || "",
+      violation: data[i][4] || "",
+      attitude: data[i][5] || "Tốt",
+      absent: Number(data[i][6]) || 0,
+      note: data[i][7] || ""
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "success", data: result }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var payload = JSON.parse(e.postData.contents);
+  var rows = payload.data || [];
+  sheet.clearContents();
+  sheet.appendRow(["TT", "Họ tên", "Tham gia phong trào", "Lao động", "Vi phạm nội quy", "Thái độ học tập", "Tổng số buổi vắng", "Nhận xét"]);
+  for (var i = 0; i &lt; rows.length; i++) {
+    var r = rows[i];
+    sheet.appendRow([r.tt, r.name, r.movement, r.labor, r.violation, r.attitude, r.absent, r.note]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "success", count: rows.length }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+
+            <div class="bg-ocean-50 border border-ocean-200 rounded-xl p-3 text-xs text-ocean-900 space-y-1">
+                <p class="font-bold"><i class="fa-solid fa-circle-check text-ocean-600"></i> Cách triển khai trong 1 phút:</p>
+                <ol class="list-decimal list-inside space-y-0.5 text-slate-700">
+                    <li>Mở Google Sheet lớp 10A4 &rarr; <strong>Tiện ích mở rộng</strong> &rarr; <strong>Apps Script</strong>.</li>
+                    <li>Xóa mã cũ, dán đoạn mã vừa copy ở trên &rarr; nhấn <strong>Lưu</strong>.</li>
+                    <li>Nhấn <strong>Triển khai</strong> &rarr; <strong>Tùy chọn triển khai mới</strong> &rarr; Chọn loại <strong>Ứng dụng web</strong>.</li>
+                    <li>Mục "Ai có quyền truy cập" chọn <strong>Bất kỳ ai (Anyone)</strong> &rarr; Nhấn <strong>Triển khai</strong> và copy URL dán vào ô trên.</li>
+                </ol>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeSettingsModal()" class="btn-3d btn-3d-white px-5 py-2 rounded-xl font-bold text-sm">Đóng</button>
+                <button onclick="saveSettings()" class="btn-3d btn-3d-blue px-5 py-2 rounded-xl font-bold text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> Lưu cấu hình
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===========================
+        // CẤU HÌNH & BIẾN TOÀN CỤC
+        // ===========================
+        const TOTAL_STUDENTS = 44;
+        const STORAGE_KEY = 'lop10a4_thay_thien_data_v1';
+        const URL_STORAGE_KEY = 'lop10a4_google_script_url';
+        const VALID_PINS = ['10a4', 'admin', '10A4'];
+
+        let isEditMode = false;
+        let studentsData = [];
+
+        // Khởi tạo dữ liệu mẫu 44 học sinh
+        function createDefaultStudents() {
+            const sampleNames = [
+                "Nguyễn Văn An", "Trần Thị Bảo", "Lê Hoàng Cường", "Phạm Minh Duy",
+                "Hoàng Thị Giang", "Vũ Quốc Huy", "Đặng Ngọc Linh", "Bùi Đức Mạnh"
+            ];
+            const list = [];
+            for (let i = 1; i <= TOTAL_STUDENTS; i++) {
+                const isSample = i <= sampleNames.length;
+                list.push({
+                    tt: i,
+                    name: isSample ? sampleNames[i - 1] : `Học sinh ${i}`,
+                    movement: isSample ? (i % 2 === 0 ? "Tích cực" : "Đầy đủ") : "",
+                    labor: isSample ? "Hoàn thành tốt" : "",
+                    violation: i === 3 ? "Đi trễ 1 buổi" : (i === 7 ? "Quên phù hiệu" : "Không"),
+                    attitude: isSample ? (i === 3 ? "Khá" : "Tốt") : "Tốt",
+                    absent: i === 3 ? 1 : (i === 5 ? 2 : 0),
+                    note: i === 1 ? "Lớp trưởng gương mẫu" : (i === 3 ? "Cần chú ý giờ giấc" : "")
+                });
+            }
+            return list;
+        }
+
+        // Tải dữ liệu từ localStorage khi mở trang
+        function initData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length === TOTAL_STUDENTS) {
+                        studentsData = parsed;
+                    } else {
+                        studentsData = createDefaultStudents();
+                    }
+                } catch (e) {
+                    studentsData = createDefaultStudents();
+                }
+            } else {
+                studentsData = createDefaultStudents();
+            }
+            const savedUrl = localStorage.getItem(URL_STORAGE_KEY) || "";
+            document.getElementById('script-url-input').value = savedUrl;
+            renderTable();
+            updateStats();
+        }
+
+        // Render bảng 44 học sinh
+        function renderTable() {
+            const tbody = document.getElementById('student-table-body');
+            const searchTerm = (document.getElementById('search-input').value || '').toLowerCase().trim();
+            const filterVal = document.getElementById('filter-select').value;
+
+            tbody.innerHTML = '';
+
+            studentsData.forEach((student, index) => {
+                // Áp dụng tìm kiếm
+                const matchSearch = !searchTerm ||
+                    student.name.toLowerCase().includes(searchTerm) ||
+                    String(student.tt).includes(searchTerm);
+
+                // Áp dụng bộ lọc
+                const hasViolation = student.violation && student.violation.trim() !== '' && student.violation.trim().toLowerCase() !== 'không';
+                const hasAbsent = Number(student.absent) > 0;
+                const isGood = student.attitude === 'Tốt';
+
+                let matchFilter = true;
+                if (filterVal === 'violation') matchFilter = hasViolation;
+                if (filterVal === 'absent') matchFilter = hasAbsent;
+                if (filterVal === 'good') matchFilter = isGood;
+
+                if (!matchSearch || !matchFilter) return;
+
+                const tr = document.createElement('tr');
+                tr.className = `transition-colors hover:bg-ocean-50/70 ${hasViolation ? 'bg-rose-50/40' : (index % 2 === 1 ? 'bg-slate-50/40' : 'bg-white')}`;
+
+                const readOnlyAttr = isEditMode ? '' : 'readonly';
+                const disabledAttr = isEditMode ? '' : 'disabled';
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 text-center font-bold text-ocean-800 border-r border-ocean-50">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-ocean-100 text-ocean-700 text-xs font-extrabold">${student.tt}</span>
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="text" class="table-input font-semibold text-slate-800" value="${escapeHtml(student.name)}"
+                            onchange="updateField(${index}, 'name', this.value)" ${readOnlyAttr}>
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="text" class="table-input" placeholder="VD: Tích cực, Đạt..." value="${escapeHtml(student.movement)}"
+                            onchange="updateField(${index}, 'movement', this.value)" ${readOnlyAttr}>
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="text" class="table-input" placeholder="VD: Tốt, Đầy đủ..." value="${escapeHtml(student.labor)}"
+                            onchange="updateField(${index}, 'labor', this.value)" ${readOnlyAttr}>
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="text" class="table-input ${hasViolation ? 'text-rose-600 font-bold' : 'text-emerald-700'}"
+                            placeholder="Không" value="${escapeHtml(student.violation)}"
+                            onchange="updateField(${index}, 'violation', this.value)" ${readOnlyAttr}>
+                    </td>
+                    <td class="py-2 px-2">
+                        <select class="table-input font-semibold ${getAttitudeColor(student.attitude)}"
+                            onchange="updateField(${index}, 'attitude', this.value)" ${disabledAttr}>
+                            <option value="Tốt" ${student.attitude === 'Tốt' ? 'selected' : ''}>⭐ Tốt</option>
+                            <option value="Khá" ${student.attitude === 'Khá' ? 'selected' : ''}>👍 Khá</option>
+                            <option value="Đạt" ${student.attitude === 'Đạt' ? 'selected' : ''}>✔️ Đạt</option>
+                            <option value="Cần cố gắng" ${student.attitude === 'Cần cố gắng' ? 'selected' : ''}>⚠️ Cần cố gắng</option>
+                        </select>
+                    </td>
+                    <td class="py-2 px-2 text-center">
+                        <input type="number" min="0" class="table-input text-center font-bold ${hasAbsent ? 'text-amber-600' : 'text-slate-600'}"
+                            value="${Number(student.absent) || 0}"
+                            onchange="updateField(${index}, 'absent', Number(this.value) || 0)" ${readOnlyAttr}>
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="text" class="table-input text-slate-600 italic" placeholder="Thêm nhận xét..." value="${escapeHtml(student.note)}"
+                            onchange="updateField(${index}, 'note', this.value)" ${readOnlyAttr}>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function getAttitudeColor(val) {
+            if (val === 'Tốt') return 'text-emerald-700';
+            if (val === 'Khá') return 'text-ocean-700';
+            if (val === 'Đạt') return 'text-amber-600';
+            return 'text-rose-600';
+        }
+
+        function escapeHtml(str) {
+            if (!str && str !== 0) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Cập nhật 1 trường dữ liệu
+        function updateField(index, field, value) {
+            studentsData[index][field] = value;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(studentsData));
+            updateStats();
+            if (field === 'violation' || field === 'attitude' || field === 'absent') {
+                renderTable();
+            }
+        }
+
+        // Cập nhật thẻ thống kê 3D
+        function updateStats() {
+            let updatedCount = 0;
+            let totalAbsent = 0;
+            let violationCount = 0;
+
+            studentsData.forEach(s => {
+                const isDefaultName = s.name === `Học sinh ${s.tt}` || !s.name.trim();
+                const hasOtherData = s.movement || s.labor || (s.violation && s.violation.toLowerCase() !== 'không') || s.note || s.absent > 0;
+                if (!isDefaultName || hasOtherData) updatedCount++;
+
+                totalAbsent += Number(s.absent) || 0;
+                if (s.violation && s.violation.trim() !== '' && s.violation.trim().toLowerCase() !== 'không') {
+                    violationCount++;
+                }
+            });
+
+            document.getElementById('stat-total').textContent = TOTAL_STUDENTS;
+            document.getElementById('stat-updated').textContent = updatedCount;
+            document.getElementById('stat-absent').textContent = totalAbsent;
+            document.getElementById('stat-violation').textContent = violationCount;
+        }
+
+        function filterTable() {
+            renderTable();
+        }
+
+        // ===========================
+        // PHÂN QUYỀN 2 CHẾ ĐỘ
+        // ===========================
+        function openModeSwitch() {
+            if (isEditMode) {
+                // Đang ở chế độ Tổ trưởng -> khóa lại về chế độ Học sinh
+                isEditMode = false;
+                document.body.classList.remove('edit-mode');
+                document.body.classList.add('view-mode');
+
+                document.getElementById('mode-badge').innerHTML = '<i class="fa-solid fa-eye"></i> Chế độ Học sinh (Chỉ xem)';
+                document.getElementById('mode-badge').className = 'inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+
+                document.getElementById('btn-switch-mode').innerHTML = '<i class="fa-solid fa-lock"></i><span>Đăng nhập Ban Cán Sự</span>';
+                document.getElementById('btn-switch-mode').className = 'btn-3d btn-3d-blue px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2';
+
+                const saveBtn = document.getElementById('btn-save-sync');
+                saveBtn.disabled = true;
+                saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+                renderTable();
+                showToast('Đã chuyển về chế độ Học sinh (Chỉ xem).', 'info');
+            } else {
+                document.getElementById('pin-input').value = '';
+                document.getElementById('pin-modal').classList.remove('hidden');
+                document.getElementById('pin-modal').classList.add('flex');
+                setTimeout(() => document.getElementById('pin-input').focus(), 100);
+            }
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+            document.getElementById('pin-modal').classList.remove('flex');
+        }
+
+        function verifyPin() {
+            const input = document.getElementById('pin-input').value.trim();
+            if (VALID_PINS.includes(input)) {
+                isEditMode = true;
+                closePinModal();
+                document.body.classList.remove('view-mode');
+                document.body.classList.add('edit-mode');
+
+                document.getElementById('mode-badge').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Chế độ Ban Cán Sự (Chỉnh sửa)';
+                document.getElementById('mode-badge').className = 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+
+                document.getElementById('btn-switch-mode').innerHTML = '<i class="fa-solid fa-right-from-bracket"></i><span>Khóa & Thoát Chỉnh Sửa</span>';
+                document.getElementById('btn-switch-mode').className = 'btn-3d btn-3d-amber px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2';
+
+                const saveBtn = document.getElementById('btn-save-sync');
+                saveBtn.disabled = false;
+                saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                renderTable();
+                showToast('Mở khóa thành công! Bạn có thể nhập và cập nhật dữ liệu cho 44 học sinh.', 'success');
+            } else {
+                showToast('Mã PIN không chính xác! Gợi ý: 10a4 hoặc admin', 'error');
+            }
+        }
+
+        // ===========================
+        // ĐỒNG BỘ GOOGLE SHEETS
+        // ===========================
+        function openSettingsModal() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+            document.getElementById('settings-modal').classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+            document.getElementById('settings-modal').classList.remove('flex');
+        }
+
+        function saveSettings() {
+            const url = document.getElementById('script-url-input').value.trim();
+            localStorage.setItem(URL_STORAGE_KEY, url);
+            closeSettingsModal();
+            if (url) {
+                showToast('Đã lưu URL Google Apps Script thành công!', 'success');
+            } else {
+                showToast('Đã xóa URL kết nối Google Sheets.', 'info');
+            }
+        }
+
+        function copyAppsScript() {
+            const code = document.getElementById('apps-script-code').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Đã copy mã Google Apps Script! Hãy dán vào Google Sheet của Thầy Thiện.', 'success');
+        }
+
+        async function saveAndSync() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(studentsData));
+            const scriptUrl = localStorage.getItem(URL_STORAGE_KEY);
+            const now = new Date().toLocaleString('vi-VN');
+            document.getElementById('last-updated-time').textContent = `Cập nhật: ${now}`;
+
+            if (!scriptUrl) {
+                showToast('Đã lưu tạm trên trình duyệt! Để đồng bộ lên Google Sheets, hãy nhấn nút "Kết nối Google Sheets".', 'warning');
+                document.getElementById('status-message').innerHTML = 'Đã lưu cục bộ thành công. Chưa cấu hình URL Google Apps Script.';
+                return;
+            }
+
+            const btn = document.getElementById('btn-save-sync');
+            const oldHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang đồng bộ...</span>';
+            btn.disabled = true;
+
+            try {
+                await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: studentsData })
+                });
+                showToast('Đã lưu & đồng bộ toàn bộ 44 học sinh lên Google Sheets!', 'success');
+                document.getElementById('status-message').innerHTML = '<strong class="text-emerald-700">Đồng bộ Google Sheets thành công!</strong> Dữ liệu mới nhất đã được lưu.';
+            } catch (err) {
+                console.error(err);
+                showToast('Không thể kết nối Google Sheets. Dữ liệu vẫn được lưu an toàn trên máy.', 'error');
+            } finally {
+                btn.innerHTML = oldHtml;
+                btn.disabled = false;
+            }
+        }
+
+        async function fetchFromGoogleSheets() {
+            const scriptUrl = localStorage.getItem(URL_STORAGE_KEY);
+            if (!scriptUrl) {
+                showToast('Chưa cài đặt URL Google Apps Script. Vui lòng nhấn "Kết nối Google Sheets".', 'warning');
+                return;
+            }
+
+            showToast('Đang tải dữ liệu mới nhất từ Google Sheets...', 'info');
+            try {
+                const res = await fetch(scriptUrl);
+                const json = await res.json();
+                if (json && json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+                    const mapByTT = {};
+                    json.data.forEach(item => { mapByTT[Number(item.tt)] = item; });
+                    for (let i = 0; i < TOTAL_STUDENTS; i++) {
+                        const tt = i + 1;
+                        if (mapByTT[tt]) {
+                            studentsData[i] = {
+                                tt: tt,
+                                name: mapByTT[tt].name || `Học sinh ${tt}`,
+                                movement: mapByTT[tt].movement || '',
+                                labor: mapByTT[tt].labor || '',
+                                violation: mapByTT[tt].violation || 'Không',
+                                attitude: mapByTT[tt].attitude || 'Tốt',
+                                absent: Number(mapByTT[tt].absent) || 0,
+                                note: mapByTT[tt].note || ''
+                            };
+                        }
+                    }
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(studentsData));
+                    renderTable();
+                    updateStats();
+                    document.getElementById('last-updated-time').textContent = `Tải lúc: ${new Date().toLocaleString('vi-VN')}`;
+                    document.getElementById('status-message').innerHTML = '<strong class="text-ocean-700">Đã tải dữ liệu mới nhất từ Google Sheets!</strong>';
+                    showToast('Tải dữ liệu từ Google Sheets thành công!', 'success');
+                } else {
+                    showToast('Google Sheet hiện chưa có dữ liệu.', 'warning');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi khi tải từ Google Sheets. Kiểm tra lại URL Web App (quyền Anyone).', 'error');
+            }
+        }
+
+        // Xuất file CSV mở bằng Excel
+        function exportCSV() {
+            const headers = ["TT", "Họ tên", "Tham gia phong trào", "Lao động", "Vi phạm nội quy", "Thái độ học tập", "Tổng số buổi vắng", "Nhận xét"];
+            const rows = studentsData.map(s => [
+                s.tt,
+                `"${(s.name || '').replace(/"/g, '""')}"`,
+                `"${(s.movement || '').replace(/"/g, '""')}"`,
+                `"${(s.labor || '').replace(/"/g, '""')}"`,
+                `"${(s.violation || '').replace(/"/g, '""')}"`,
+                `"${(s.attitude || '').replace(/"/g, '""')}"`,
+                s.absent || 0,
+                `"${(s.note || '').replace(/"/g, '""')}"`
+            ].join(','));
+
+            const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ne_Nep_Lop_10A4_Thay_Thien.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất file CSV thành công!', 'success');
+        }
+
+        // ===========================
+        // TOAST NOTIFICATION
+        // ===========================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                warning: 'bg-amber-500 text-white border-amber-600',
+                info: 'bg-ocean-700 text-white border-ocean-800'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-xmark',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border-b-4 text-sm font-medium transition-all duration-300 transform translate-x-full opacity-0 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-lg shrink-0"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Khởi chạy ứng dụng
+        window.onload = initData;
+    </script>
+</body>
+</html>
